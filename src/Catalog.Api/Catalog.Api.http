@@ -1,0 +1,55 @@
+@host = http://localhost:5274
+@token = COLE_O_ACCESS_TOKEN_AQUI
+
+### Cadastro de usuário
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Valdir Ferreira",
+  "email": "valdir@catalog.local",
+  "password": "Senha@123"
+}
+
+### Login com o usuário demo
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@catalog.local",
+  "password": "Admin@123"
+}
+
+### Listar produtos (público)
+GET {{host}}/api/products
+
+### Buscar produto por id (público)
+GET {{host}}/api/products/00000000-0000-0000-0000-000000000000
+
+### Cadastrar produto (JWT obrigatório)
+POST {{host}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Headset Gamer",
+  "description": "Headset com microfone removível.",
+  "price": 299.90,
+  "stock": 25
+}
+
+### Atualizar produto (JWT obrigatório)
+PUT {{host}}/api/products/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Headset Gamer Pro",
+  "description": "Versão atualizada com isolamento de ruído.",
+  "price": 349.90,
+  "stock": 20
+}
+
+### Inativar produto (JWT obrigatório)
+DELETE {{host}}/api/products/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
